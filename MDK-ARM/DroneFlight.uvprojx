@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32F103xB</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;./Common;./FreeRTOS;./FreeRTOS/include;./FreeRTOS/portable;.\Application</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;./Common;./FreeRTOS;./FreeRTOS/include;./FreeRTOS/portable;./Application;.\Peripheral</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -677,6 +677,21 @@
               <FileName>app_freertos_task.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\Application\app_freertos_task.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Peripheral</GroupName>
+          <Files>
+            <File>
+              <FileName>per_tp4336.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Peripheral\per_tp4336.c</FilePath>
+            </File>
+            <File>
+              <FileName>per_tp4336.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Peripheral\per_tp4336.h</FilePath>
             </File>
           </Files>
         </Group>
