@@ -1,5 +1,7 @@
 #include "per_SI24R1.h"
 #include "com_debug.h"
+#include "FreeRTOS.h"
+#include "task.h"
 
 uint8_t TX_ADDRESS[TX_ADR_WIDTH] = {0x0A, 0xC1, 0x07, 0x0E, 0xC1}; // 定义一个静态发送地址
 
@@ -166,6 +168,7 @@ uint8_t per_SI24R1_TxPacket(uint8_t *txbuf)
     while(((state & TX_DS) == 0) && ((state & MAX_RT) == 0)) // 等待发送完成
     {
         state = per_SI24R1_Read_Reg(STATUS); // 读取状态寄存器的值
+        vTaskDelay(1);
     }
     per_SI24R1_Write_Reg(SI24R1_WRITE_REG + STATUS, state); // 清除TX_DS或MAX_RT中断标志
     if (state & MAX_RT)                                     // 达到最大重发次数
