@@ -10,3 +10,17 @@ void per_tp4336_start(void)
     vTaskDelay(100);
     HAL_GPIO_WritePin(POWER_KEY_GPIO_Port, POWER_KEY_Pin, GPIO_PIN_SET);
 }
+
+void per_tp4336_shutdown(void)
+{
+    // 1秒内连按两次关机
+    HAL_GPIO_WritePin(POWER_KEY_GPIO_Port, POWER_KEY_Pin, GPIO_PIN_RESET);
+    vTaskDelay(100);
+    HAL_GPIO_WritePin(POWER_KEY_GPIO_Port, POWER_KEY_Pin, GPIO_PIN_SET);
+
+    vTaskDelay(200);
+
+    HAL_GPIO_WritePin(POWER_KEY_GPIO_Port, POWER_KEY_Pin, GPIO_PIN_RESET);
+    vTaskDelay(100);
+    HAL_GPIO_WritePin(POWER_KEY_GPIO_Port, POWER_KEY_Pin, GPIO_PIN_SET);
+}

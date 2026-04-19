@@ -22,6 +22,8 @@ LedStruct back_left_led = { .port = LED4_GPIO_Port, .pin = LED4_Pin };
 RemoteState remote_state = CONNECTED;
 // 飞行状态
 FlightState flight_state = IDLE;
+// 遥控数据
+RemoteData remote_data = {0}; 
 
 // 测试任务
 void test_task( void *args );
@@ -122,8 +124,15 @@ void power_task( void *args )
     TickType_t xLastWakeTime = xTaskGetTickCount();
     while (1)
     {
-        vTaskDelayUntil(&xLastWakeTime, POWER_TASK_PERIOD);
-        per_tp4336_start();
+        uint32_t res = ulTaskNotifyTake(pdTRUE, POWER_TASK_PERIOD);
+        if(res != 0)
+        {
+            per_tp4336_shutdown();
+        }
+        else
+        {
+            per_tp4336_start();
+        }
     }
 }
 
@@ -212,7 +221,15 @@ void comm_task(void *args)
     TickType_t xLastWakeTime = xTaskGetTickCount();
     while (1)
     {
-        app_receive_data();
+        uint8_t res = app_receive_data();
+        app_process_connect_state(res);
+
+        // 收到关机指令，通知电源任务关机
+        if(remote_data.shutdown == 1)
+        {
+            xTaskNotifyGive(power_task_handle);
+        }
+
         vTaskDelayUntil(&xLastWakeTime, COMM_TASK_PERIOD);
     }
 }

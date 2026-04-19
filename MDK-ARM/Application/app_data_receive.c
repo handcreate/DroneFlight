@@ -3,8 +3,11 @@
 #include "com_config.h"
 #include "com_debug.h"
 
-RemoteData remote_data = {0};
+extern RemoteData remote_data;
 uint8_t comm_buffer[TX_PLOAD_WIDTH] = {0};
+extern RemoteState remote_state;
+// 失联次数
+uint8_t lost_count = 0;
 
 uint8_t app_receive_data(void)
 {
@@ -53,4 +56,23 @@ uint8_t app_receive_data(void)
         remote_data.rol, remote_data.shutdown, remote_data.fix_height);
     
     return 0;
+}
+
+void app_process_connect_state(uint8_t res)
+{
+    if(res == 0)
+    {
+        // 连接成功
+        remote_state = CONNECTED;
+        lost_count = 0;
+    }
+    else
+    {
+        lost_count++;
+        if(lost_count >= MAX_RETRY_TIMES)
+        {
+            remote_state = DISCONNECTED;
+            lost_count = 0;
+        }
+    }
 }

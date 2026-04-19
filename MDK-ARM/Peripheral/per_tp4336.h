@@ -3,4 +3,6 @@
 
 void per_tp4336_start(void);
 
+void per_tp4336_shutdown(void);
+
 #endif // __PER_TP4336_H__
