@@ -19,7 +19,7 @@ LedStruct back_right_led = { .port = LED3_GPIO_Port, .pin = LED3_Pin };
 LedStruct back_left_led = { .port = LED4_GPIO_Port, .pin = LED4_Pin };
 
 // 遥控状态
-RemoteState remote_state = CONNECTED;
+RemoteState remote_state = DISCONNECTED;
 // 飞行状态
 FlightState flight_state = IDLE;
 // 遥控数据
@@ -68,12 +68,12 @@ TaskHandle_t comm_task_handle;
 void app_freertos_start(void)
 {
     // 创建测试任务
-    xTaskCreate(test_task, 
-        TEST_TASK_NAME, 
-        TEST_TASK_STACK_SIZE, 
-        NULL, 
-        TEST_TASK_PRIORITY, 
-        &test_task_handle);
+    // xTaskCreate(test_task, 
+    //     TEST_TASK_NAME, 
+    //     TEST_TASK_STACK_SIZE, 
+    //     NULL, 
+    //     TEST_TASK_PRIORITY, 
+    //     &test_task_handle);
 
     // 创建电源启动任务
     xTaskCreate(power_task, 
@@ -221,7 +221,10 @@ void comm_task(void *args)
     TickType_t xLastWakeTime = xTaskGetTickCount();
     while (1)
     {
+        // 接收数据
         uint8_t res = app_receive_data();
+
+        // 处理连接状态
         app_process_connect_state(res);
 
         // 收到关机指令，通知电源任务关机
@@ -229,6 +232,9 @@ void comm_task(void *args)
         {
             xTaskNotifyGive(power_task_handle);
         }
+
+        // 处理飞行状态
+        app_process_flight_state();
 
         vTaskDelayUntil(&xLastWakeTime, COMM_TASK_PERIOD);
     }

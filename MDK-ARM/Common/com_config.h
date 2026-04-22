@@ -17,6 +17,16 @@ typedef enum
     FAIL
 } FlightState;
 
+// 油门状态定义
+typedef enum
+{
+    FREE = 0,
+    MAX,
+    LEAVE_MAX,
+    MIN,
+    UNLOCK,
+} ThrottleState;
+
 typedef struct
 {
     int16_t thr;
