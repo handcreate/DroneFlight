@@ -5,6 +5,7 @@
 #include "per_led.h"
 #include "com_config.h"
 #include "app_data_receive.h"
+#include "app_flight.h"
 
 // 电机结构体
 MotorStruct front_left_motor = { .htim = &htim3, .channel = TIM_CHANNEL_1, .speed = 200 };
@@ -139,15 +140,10 @@ void power_task( void *args )
 void flight_task( void *args )
 {
     TickType_t xLastWakeTime = xTaskGetTickCount();
+    per_mpu6050_init();
     while (1)
     {
-        // 设置电机速度
-
-        // 启动电机
-        // per_motor_start(&front_left_motor);
-        // per_motor_start(&front_right_motor);
-        // per_motor_start(&back_left_motor);
-        // per_motor_start(&back_right_motor);
+        app_flight_get_euler_angle();
         
         vTaskDelayUntil(&xLastWakeTime, FLIGHT_TASK_PERIOD);
     }
