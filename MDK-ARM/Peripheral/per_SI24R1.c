@@ -227,5 +227,5 @@ void per_SI24R1_Init(void)
     // 设置默认状态为接收模式
     per_SI24R1_RX_Mode();
 
-    DEBUG_PRINTF("SI24R1初始化完成\n");
+    DEBUG_PRINTF("SI24R1 Init OK!\n");
 }

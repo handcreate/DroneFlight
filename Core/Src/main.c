@@ -100,7 +100,7 @@ int main(void)
   MX_SPI1_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
-  DEBUG_PRINTF("Hello World! 你好，世界！\n");
+  DEBUG_PRINTF("Hello Flight!\n");
   per_SI24R1_Init();
 
   // 启动FreeRTOS，

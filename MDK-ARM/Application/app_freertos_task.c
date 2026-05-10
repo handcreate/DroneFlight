@@ -1,17 +1,10 @@
 #include "app_freertos_task.h"
 #include "com_debug.h"
 #include "per_tp4336.h"
-#include "per_motor.h"
 #include "per_led.h"
 #include "com_config.h"
 #include "app_data_receive.h"
 #include "app_flight.h"
-
-// 电机结构体
-MotorStruct front_left_motor = { .htim = &htim3, .channel = TIM_CHANNEL_1, .speed = 200 };
-MotorStruct front_right_motor = { .htim = &htim2, .channel = TIM_CHANNEL_2, .speed = 200 };
-MotorStruct back_left_motor = { .htim = &htim4, .channel = TIM_CHANNEL_4, .speed = 200 };
-MotorStruct back_right_motor = { .htim = &htim1, .channel = TIM_CHANNEL_3, .speed = 200 };
 
 // LED结构体
 LedStruct front_left_led = { .port = LED1_GPIO_Port, .pin = LED1_Pin };
@@ -24,7 +17,7 @@ RemoteState remote_state = DISCONNECTED;
 // 飞行状态
 FlightState flight_state = IDLE;
 // 遥控数据
-RemoteData remote_data = {0}; 
+RemoteData remote_data = {.thr = 0, .yaw = 500, .pit = 500, .rol = 500, .shutdown = 0, .fix_height = 0}; 
 
 // 测试任务
 void test_task( void *args );
@@ -140,10 +133,17 @@ void power_task( void *args )
 void flight_task( void *args )
 {
     TickType_t xLastWakeTime = xTaskGetTickCount();
-    per_mpu6050_init();
+    app_flight_init();
     while (1)
     {
+        // 根据传感器数据计算姿态角
         app_flight_get_euler_angle();
+
+        // 根据姿态角计算控制量
+        app_flight_pid_process();
+
+        // 控制电机
+        app_flight_motor_control();
         
         vTaskDelayUntil(&xLastWakeTime, FLIGHT_TASK_PERIOD);
     }

@@ -14,5 +14,6 @@ void per_motor_set_speed(MotorStruct *motor)
 
 void per_motor_start(MotorStruct *motor)
 {
+    __HAL_TIM_SET_COMPARE(motor->htim, motor->channel, 0);
     HAL_TIM_PWM_Start(motor->htim, motor->channel);
 }

@@ -58,9 +58,9 @@ uint8_t app_receive_data(void)
     remote_data.shutdown = comm_buffer[11];
     remote_data.fix_height = comm_buffer[12];
 
-    DEBUG_PRINTF("remote:%d,%d,%d,%d,%d,%d\n", 
-        remote_data.thr, remote_data.yaw, remote_data.pit, 
-        remote_data.rol, remote_data.shutdown, remote_data.fix_height);
+    // DEBUG_PRINTF("remote:%d,%d,%d,%d,%d,%d\n", 
+    //     remote_data.thr, remote_data.yaw, remote_data.pit, 
+    //     remote_data.rol, remote_data.shutdown, remote_data.fix_height);
     
     return 0;
 }
@@ -95,7 +95,7 @@ static uint8_t app_process_unlock(void)
     switch (thr_state)
     {
     case FREE:
-        // 当油门小于 850 时，进入 MAX 状态，并记录进入时间
+        // 当油门大于 850 时，进入 MAX 状态，并记录进入时间
         if(remote_data.thr > 850)
         {
             thr_state = MAX;
@@ -167,6 +167,7 @@ void app_process_flight_state(void)
     case NORMAL:
         if(remote_data.fix_height == 1)
         {
+            DEBUG_PRINTF("fix height\n");
             flight_state = FIX_HEIGHT;
             remote_data.fix_height = 0;
         }
