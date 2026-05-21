@@ -118,10 +118,10 @@ void app_flight_motor_control(void)
         back_right_motor.speed = 0;
         break;
     case NORMAL:
-        front_left_motor.speed = remote_data.thr + gyro_y_pid.output + gyro_x_pid.output + gyro_z_pid.output;
-        front_right_motor.speed = remote_data.thr + gyro_y_pid.output - gyro_x_pid.output - gyro_z_pid.output;
-        back_left_motor.speed = remote_data.thr - gyro_y_pid.output + gyro_x_pid.output - gyro_z_pid.output;
-        back_right_motor.speed = remote_data.thr - gyro_y_pid.output - gyro_x_pid.output + gyro_z_pid.output;
+        front_left_motor.speed = remote_data.thr + gyro_y_pid.output + gyro_x_pid.output + clamp(gyro_z_pid.output, -100, 100);
+        front_right_motor.speed = remote_data.thr + gyro_y_pid.output - gyro_x_pid.output - clamp(gyro_z_pid.output, -100, 100);
+        back_left_motor.speed = remote_data.thr - gyro_y_pid.output + gyro_x_pid.output - clamp(gyro_z_pid.output, -100, 100);
+        back_right_motor.speed = remote_data.thr - gyro_y_pid.output - gyro_x_pid.output + clamp(gyro_z_pid.output, -100, 100);
         break;
     case FIX_HEIGHT:
         break;
@@ -133,10 +133,10 @@ void app_flight_motor_control(void)
     }
 
     // 限制电机速度范围
-    front_left_motor.speed = clamp(front_left_motor.speed, 0, 600);
-    front_right_motor.speed = clamp(front_right_motor.speed, 0, 600);
-    back_left_motor.speed = clamp(back_left_motor.speed, 0, 600);
-    back_right_motor.speed = clamp(back_right_motor.speed, 0, 600);
+    front_left_motor.speed = clamp(front_left_motor.speed, 0, 800);
+    front_right_motor.speed = clamp(front_right_motor.speed, 0, 800);
+    back_left_motor.speed = clamp(back_left_motor.speed, 0, 800);
+    back_right_motor.speed = clamp(back_right_motor.speed, 0, 800);
 
     // 安全保护机制
     if(remote_data.thr < 50)
